@@ -1,16 +1,16 @@
 // @ts-check
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: '107T Research Series',
-  tagline: 'Papers on issues of interest to Isla Vista residents',
-  favicon: 'img/zombie.svg',
+  title: 'UCSB Bicycle Theft White Paper',
+  tagline: 'Addressing Bicycle Theft and Temporary Transportation Access at UC Santa Barbara',
+  favicon: 'img/bicycle_icon.svg',
 
   future: {},
 
-  url: 'https://kennyofthesmith.github.io',
-  baseUrl: '/student_template/',
-  organizationName: 'kennyofthesmith',
-  projectName: 'student_template',
+  url: 'https://aryap27.github.io',
+  baseUrl: '/WRIT107/',
+  organizationName: 'aryap27',
+  projectName: 'WRIT107',
   trailingSlash: false,
   onBrokenLinks: 'throw',
 
@@ -41,16 +41,16 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/zombie.svg',
+      image: 'img/bicycle_icon.svg',
       colorMode: {
         defaultMode: 'light',
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: '107T White Paper Series',
+        title: 'WRIT107T White Paper',
         logo: {
-          alt: 'Series mark',
-          src: 'img/zombie.svg',
+          alt: 'IV Solutions',
+          src: 'img/bicycle_icon.svg',
         },
         items: [
           {
