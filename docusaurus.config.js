@@ -8,9 +8,9 @@ const config = {
   future: {},
 
   url: 'https://aryap27.github.io',
-  baseUrl: '/WRIT107/',
+  baseUrl: '/WRIT107T/',
   organizationName: 'aryap27',
-  projectName: 'WRIT107',
+  projectName: 'WRIT107T',
   trailingSlash: false,
   onBrokenLinks: 'throw',
 
