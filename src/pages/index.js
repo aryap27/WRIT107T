@@ -1,47 +1,238 @@
-
+import React, {useState} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
-import Admonition from '@theme/Admonition';
- 
-const PAPER_URL = '/paper/zombie';
- 
-const takeaways = [
-  'Zombies are real. All the biological evidence points to their existence.',
-  'Our survey indicates that some Isla Vista residents are ill-prepared to face a zombie apocalypse.',
-  'Isla Vista needs to increase the purchase of small munitions and build a perimeter wall to protect our residents.',
+
+const PAPER_URL = '/paper/whitepaper';
+
+const stats = [
+  {value: '~70%', label: 'of 2025 UCSB larcenies were bike thefts'},
+  {value: '28.5%', label: 'of surveyed students experienced bike theft or tampering'},
+  {value: '66.7%', label: 'support visible surveillance cameras at major bike racks'},
+  {value: '52.1%', label: 'of non-bike owners are likely to use a UCSB short-term bicycle rental'},
 ];
- 
+
+const explorerTabs = [
+  {
+    id: 'problem',
+    tabLabel: '01. The Problem',
+    title: 'Persistent Theft & Declining Bike Commuting',
+    subtitle: 'Section 3.0 • Campus Crime & Transportation Trends',
+    summary:
+      'Despite 7 miles of dedicated bike paths and 20,000+ racks, undergraduate bike commuting at UCSB has dropped 18% since 2016 as students seek other forms of transportation.',
+    points: [
+      'UCSB recorded 167 reported bike thefts out of 239 total larcenies in 2025 (~70%).',
+      'Only 37% of bike theft victims report incidents to police, leaving a large number of incidents underrepresented in official records.',
+      'In our survey of 42 respondents, 10 students lost a whole bike and 2 had components removed at residence hall and Isla Vista racks.',
+    ],
+    href: `${PAPER_URL}#problem`,
+    cta: 'Read Problem Analysis →',
+  },
+  {
+    id: 'rental',
+    tabLabel: '02. Rental Program',
+    title: 'University-Operated Short-Term Bike Checkout',
+    subtitle: 'Section 4.2–4.4 • PERM/BARC Integrated Rental Fleet',
+    summary:
+      'Modeled on the University of Arizona CAT Wheels program while avoiding HOPR’s private-sponsorship collapse, a UCSB-owned fleet gives students immediate, zero-upfront emergency and short-term mobility.',
+    points: [
+      'Free 24-hour emergency loans and hourly class/exam checkouts authenticated via UCSB PERM & Duo SSO.',
+      'Nominal quarterly leases (e.g., $20/quarter) for lower-income students, seeded by refurbishing legally recovered abandoned bikes.',
+      'Operated jointly by TPS and the A.S. Bike Shop, backed by student transportation fees, TGIF, and the UCSB Coastal Fund.',
+    ],
+    href: `${PAPER_URL}#rental-program`,
+    cta: 'Explore Rental Proposal →',
+  },
+  {
+    id: 'infrastructure',
+    tabLabel: '03. Bicycle Parking',
+    title: 'Targeted Parking Infrastructure Modernization',
+    subtitle: 'Section 4.5 • High-Density & Frame-Securing Racks',
+    summary:
+      'Upgrading overcrowded residence hall and academic bike lots directly addresses physical theft vulnerabilities and student-identified parking challenges.',
+    points: [
+      '46.2% of surveyed students prioritized higher rack density to reduce overcrowding.',
+      '35.9% favored redesigning racks with integrated locking bars or bars that secure both frame and wheels more effectively',
+    ],
+    href: `${PAPER_URL}#parking`,
+    cta: 'View Infrastructure Plan →',
+  },
+  {
+    id: 'surveillance',
+    tabLabel: '04. Surveillance',
+    title: 'Privacy-Oriented Surveillance near Bicycle Racks',
+    subtitle: 'Section 4.6',
+    summary:
+      'Approximately two-thirds of surveyed students (65.1%) support visible surveillance cameras overlooking major bike racks when paired with transparent privacy policies.',
+    points: [
+      'Targeted placement focused strictly around public bike racks and higher-risk locations',
+      'Clear policies and restricted UCPD access related only to formal theft or safety investigations.',
+      'Closely paired with a more efficient theft reporting system so UCSB can determine locations of recurring theft accurately.',
+    ],
+    href: `${PAPER_URL}#surveillance`,
+    cta: 'Read Surveillance Framework →',
+  },
+];
+
+const highlights = [
+  {
+    num: '01.',
+    title: 'Theft Prevalence & Campus Hotspots',
+    description:
+      'Survey breakdown of whole-bike vs. component thefts (27.9% affected) and where incidents cluster across residence halls and Isla Vista.',
+    tags: ['43 Respondents', 'Locations of Incidents', '1'],
+    href: `${PAPER_URL}#theft-extent`,
+  },
+  {
+    num: '02.',
+    title: 'Short-Term Checkout Demand',
+    description:
+      'Cross-tabulation showing 50.0% of students without a personal bike are likely to use a PERM/BARC checkout system, versus 23.8% of current owners.',
+    tags: ['PERM / BARC', 'Accessibility', '2'],
+    href: `${PAPER_URL}#rental-program`,
+  },
+  {
+    num: '03.',
+    title: 'Physical Security Priorities',
+    description:
+      'Student rankings across five physical interventions—led by higher rack density (46.2%) and integrated locking racks (35.9%).',
+    tags: ['Infrastructure', 'UC Davis & Cupertino Library Models', '3'],
+    href: `${PAPER_URL}#parking`,
+  },
+  {
+    num: '04.',
+    title: 'Surveillance Support',
+    description:
+      '5-point Likert distribution of support for surveillance (mean 3.86/5.0)',
+    tags: ['65.1% Support', 'Clear Policy Regarding Privacy', '4'],
+    href: `${PAPER_URL}#surveillance`,
+  },
+];
+
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
+  const [activeTab, setActiveTab] = useState(explorerTabs[0].id);
+  const currentTab = explorerTabs.find((t) => t.id === activeTab) || explorerTabs[0];
+
   return (
-    <Layout
-      title={siteConfig.title}
-      description={siteConfig.tagline}>
-      <main className={styles.page}>
-        <Link to={PAPER_URL} className={styles.titleLink}>
-          <h1 className={styles.title}>
-            Defending our Home: Preparing Isla Vista for the Incoming Zombie Hordes
-          </h1>
-        </Link>
- 
-        <div className="byline">
-          <span><strong>Kenneth Smith</strong><br/>UC Santa Barbara</span>
-          <span><strong>J. M. Forester</strong><br/>Zombie Biology Institute</span>
-          <span><strong>Jim McHiggleteeth</strong><br/>Zombie Biology Institute</span>
-        </div><br />
-        <Admonition type="note" title="Key Takeaways">
-          <ul>
-            {takeaways.map((point) => (
-              <li key={point}>{point}</li>
+    <Layout title={siteConfig.title} description={siteConfig.tagline}>
+      <main className={styles.wrapper}>
+        {/* HERO SECTION */}
+        <section className={styles.hero}>
+          <div className={styles.heroInner}>
+            <span className={styles.eyebrow}>
+              UC SANTA BARBARA • WHITE PAPER
+            </span>
+            <h1 className={styles.heroTitle}>
+              Strengthening Campus Micromobility at{' '}
+              <span className={styles.accentText}>UC Santa Barbara</span>
+            </h1>
+            <p className={styles.heroSubtitle}>
+              An evidence-based technical proposal addressing bicycle theft,
+              parking security gaps, and affordable short-term transportation
+              access across UCSB and Isla Vista.
+            </p>
+
+            <div className={styles.heroActions}>
+              <Link to={PAPER_URL} className={styles.primaryBtn}>
+                Read the Full White Paper →
+              </Link>
+              <Link to={`${PAPER_URL}#survey_methodology`} className={styles.secondaryBtn}>
+                View Survey Methodology
+              </Link>
+            </div>
+
+            <div className={styles.authorStrip}>
+              <span><strong>Arya Pathak</strong> · IV Solutions</span>
+              <span><strong>Kaelyn Macaraeg</strong> · IV Solutions</span>
+              <span><strong>Nolan Suarez</strong> · IV Solutions</span>
+              <span><strong>Alana Akbas</strong> · IV Solutions</span>
+            </div>
+          </div>
+
+          {/* METRIC CARDS */}
+          <div className={styles.statsGrid}>
+            {stats.map((item) => (
+              <div key={item.value} className={styles.statCard}>
+                <div className={styles.statValue}>{item.value}</div>
+                <div className={styles.statLabel}>{item.label}</div>
+              </div>
             ))}
-          </ul>
-        </Admonition>
- 
-        <Link to={PAPER_URL} className={styles.readMore}>
-          Read the full working paper →
-        </Link>
+          </div>
+        </section>
+
+        {/* INTERACTIVE TABBED EXPLORER */}
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionKicker}>INTERACTIVE OVERVIEW</span>
+            <h2 className={styles.sectionTitle}>Explore the Proposal</h2>
+            <p className={styles.sectionDesc}>
+              Select a pillar below to preview key findings, institutional
+              precedents, and implementation steps before diving into the full paper.
+            </p>
+          </div>
+
+          <div className={styles.explorerLayout}>
+            <div className={styles.tabList} role="tablist" aria-label="Proposal pillars">
+              {explorerTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`${styles.tabButton} ${
+                    activeTab === tab.id ? styles.tabButtonActive : ''
+                  }`}>
+                  {tab.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.tabPanel} role="tabpanel">
+              <div className={styles.panelMeta}>{currentTab.subtitle}</div>
+              <h3 className={styles.panelTitle}>{currentTab.title}</h3>
+              <p className={styles.panelSummary}>{currentTab.summary}</p>
+              <ul className={styles.panelList}>
+                {currentTab.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <Link to={currentTab.href} className={styles.panelLink}>
+                {currentTab.cta}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* NUMBERED EVIDENCE CARDS */}
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionKicker}>DATA & VISUALIZATIONS</span>
+            <h2 className={styles.sectionTitle}>Key Survey Evidence</h2>
+            <p className={styles.sectionDesc}>
+              Jump directly to any data visualization or analysis section in the white paper.
+            </p>
+          </div>
+
+          <div className={styles.cardsGrid}>
+            {highlights.map((card) => (
+              <Link key={card.num} to={card.href} className={styles.featureCard}>
+                <div className={styles.cardNumber}>{card.num}</div>
+                <h3 className={styles.cardTitle}>{card.title}</h3>
+                <p className={styles.cardDesc}>{card.description}</p>
+                <div className={styles.tagRow}>
+                  {card.tags.map((tag) => (
+                    <span key={tag} className={styles.tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
     </Layout>
   );
